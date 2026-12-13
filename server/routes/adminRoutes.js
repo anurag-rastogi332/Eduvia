@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { dashboard, applications, reviewApplication, allSubmissions, assignSubmission, listEvaluators, changeAdminCode } from "../controllers/adminController.js";
+import { protect, allowRoles } from "../middleware/auth.js";
+const router = Router();
+router.use(protect, allowRoles("admin"));
+router.get("/dashboard", dashboard);
+router.get("/applications", applications);
+router.patch("/applications/:id", reviewApplication);
+router.get("/submissions", allSubmissions);
+router.get("/evaluators", listEvaluators);
+router.patch("/submissions/:id/assign", assignSubmission);
+router.patch("/settings/admin-code", changeAdminCode);
+export default router;

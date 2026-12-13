@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { createSubmission, mySubmissions, publicFeed, studentProfile, toggleLike, addComment, toggleFollow } from "../controllers/submissionController.js";
+import { protect, allowRoles } from "../middleware/auth.js";
+import { upload } from "../middleware/upload.js";
+const router = Router();
+router.get("/feed", publicFeed);
+router.get("/profile/:id", studentProfile);
+router.post("/", protect, allowRoles("student"), upload.array("answer", 10), createSubmission);
+router.get("/mine", protect, allowRoles("student"), mySubmissions);
+router.post("/posts/:id/like", protect, toggleLike);
+router.post("/posts/:id/comments", protect, addComment);
+router.post("/users/:id/follow", protect, allowRoles("student"), toggleFollow);
+export default router;

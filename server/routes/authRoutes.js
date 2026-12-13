@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { register, verifyOtp, login, me, applyEvaluator } from "../controllers/authController.js";
+import { protect } from "../middleware/auth.js";
+const router = Router();
+router.post("/register", register);
+router.post("/verify-otp", verifyOtp);
+router.post("/login", login);
+router.get("/me", protect, me);
+router.get("/evaluator-application", protect, applyEvaluator);
+export default router;
