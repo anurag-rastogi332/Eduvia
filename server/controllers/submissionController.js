@@ -40,9 +40,9 @@ export async function publicFeed(req, res, next) {
 
 export async function studentProfile(req, res, next) {
   try {
-    const user = await User.findById(req.params.id).select("name photo bio college course preparation followers following createdAt");
+    const user = await User.findById(req.params.id).select("name photo bio college course preparation role followers following createdAt");
     if (!user) return res.status(404).json({ message: "Student not found." });
-    const posts = await Post.find({ student: user._id }).sort({ createdAt: -1 });
+    const posts = await Post.find({ student: user._id }).populate("student", "name photo preparation college").sort({ createdAt: -1 });
     res.json({ user, posts });
   } catch (error) { next(error); }
 }

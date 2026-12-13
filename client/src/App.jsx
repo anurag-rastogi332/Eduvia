@@ -8,6 +8,7 @@ import { Register, Login } from "./pages/Auth";
 import Student from "./pages/Student";
 import Evaluator, { EvaluatorStatus } from "./pages/Evaluator";
 import Admin from "./pages/Admin";
+import Profile from "./pages/Profile";
 
 function AppRoutes() {
   return <Routes>
@@ -15,6 +16,7 @@ function AppRoutes() {
     <Route path="/register" element={<Register />} />
     <Route path="/login" element={<Login />} />
     <Route path="/student" element={<ProtectedRoute roles={["student"]}><Layout><Student /></Layout></ProtectedRoute>} />
+    <Route path="/profile/:id" element={<Layout><Profile /></Layout>} />
     <Route path="/evaluator" element={<ProtectedRoute roles={["evaluator"]}><Layout><Evaluator /></Layout></ProtectedRoute>} />
     <Route path="/evaluator-status" element={
       <ProtectedRoute

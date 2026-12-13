@@ -1,4 +1,10 @@
 import mongoose from "mongoose";
+const fileSchema = new mongoose.Schema({
+  url: { type: String, required: true },
+  name: { type: String, default: "" },
+  type: { type: String, default: "" }
+}, { _id: false });
+
 const schema = new mongoose.Schema({
   student: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
   submission: { type: mongoose.Schema.Types.ObjectId, ref: "Submission", required: true, unique: true },
@@ -7,7 +13,7 @@ const schema = new mongoose.Schema({
   topic: String,
   fileUrl: String,
   fileType: String,
-  files: [{ url: String, name: String, type: String }],
+  files: { type: [fileSchema], default: [] },
   marks: Number,
   feedback: String,
   likes: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
